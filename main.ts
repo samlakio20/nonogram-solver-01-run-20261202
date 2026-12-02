@@ -184,6 +184,11 @@ function at(p, a) {
   const rn = () => (sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296;
   const tr = [];
   let od = [], oi = 0;
+  const mg = (M, i, qq, pp) => {
+    const nm = pp / qq, nv = 0.5 * M[i] + 0.5 * (nm / (nm + (1 - pp) / (1 - qq))), d = Math.abs(nv - M[i]);
+    M[i] = nv;
+    return d;
+  };
   const bo = () => {
     if (W > WC) return false;
     for (let y = 0; y < H; y++) hR[y] = 0;
@@ -200,9 +205,8 @@ function at(p, a) {
         for (let x = 0; x < Wd; x++) {
           const i = y * Wd + x;
           if (g[i] !== 0) { R[i] = g[i] === 1 ? 1 : 0; continue; }
-          const qq = cl(C[i]), pp = P[x], nm = pp / qq, dn = nm + (1 - pp) / (1 - qq), nv = 0.5 * R[i] + 0.5 * (nm / dn);
-          if (Math.abs(nv - R[i]) > mc) mc = Math.abs(nv - R[i]);
-          R[i] = nv;
+          const d = mg(R, i, cl(C[i]), P[x]);
+          if (d > mc) mc = d;
         }
       }
       for (let x = 0; x < Wd; x++) {
@@ -214,9 +218,8 @@ function at(p, a) {
         for (let y = 0; y < H; y++) {
           const i = y * Wd + x;
           if (g[i] !== 0) { C[i] = g[i] === 1 ? 1 : 0; continue; }
-          const qq = cl(R[i]), pp = P[y], nm = pp / qq, dn = nm + (1 - pp) / (1 - qq), nv = 0.5 * C[i] + 0.5 * (nm / dn);
-          if (Math.abs(nv - C[i]) > mc) mc = Math.abs(nv - C[i]);
-          C[i] = nv;
+          const d = mg(C, i, cl(R[i]), P[y]);
+          if (d > mc) mc = d;
         }
       }
       if (s >= 2 && mc < 2e-3) break;
